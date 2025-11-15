@@ -1,0 +1,86 @@
+/* Ben 10 Upgrade Theme */
+
+:root {
+    --upgrade-green: #00ff00;
+    --upgrade-black: #000000;
+    --upgrade-lines: #008000;
+    --background-color: #1a1a1a;
+    --text-color: var(--upgrade-green);
+}
+
+body {
+    background-color: var(--background-color);
+    color: var(--text-color);
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.sidebar {
+    background-color: var(--upgrade-black);
+    border-right: 1px solid var(--upgrade-green);
+}
+
+.nav-link {
+    color: var(--upgrade-green) !important;
+}
+
+.nav-link:hover {
+    color: #ffffff !important;
+}
+
+.top-row {
+    background-color: var(--upgrade-black);
+    border-bottom: 1px solid var(--upgrade-green);
+}
+
+.card {
+    background-color: #2a2a2a;
+    border: 1px solid var(--upgrade-lines);
+}
+
+.card-header {
+    background-color: var(--upgrade-black);
+    color: var(--upgrade-green);
+    border-bottom: 1px solid var(--upgrade-lines);
+}
+
+.form-control {
+    background-color: var(--upgrade-black);
+    color: var(--upgrade-green);
+    border: 1px solid var(--upgrade-lines);
+}
+
+.form-control:focus {
+    background-color: var(--upgrade-black);
+    color: var(--upgrade-green);
+    border-color: var(--upgrade-green);
+    box-shadow: 0 0 10px var(--upgrade-green);
+}
+
+.btn-primary {
+    background-color: var(--upgrade-green);
+    color: var(--upgrade-black);
+    border: 1px solid var(--upgrade-green);
+}
+
+.btn-primary:hover {
+    background-color: #00cc00;
+    border-color: #00cc00;
+}
+
+.btn-secondary {
+    background-color: #444;
+    color: var(--upgrade-green);
+    border: 1px solid #555;
+}
+
+.table {
+    color: var(--text-color);
+}
+
+.table thead th {
+    border-bottom: 2px solid var(--upgrade-lines);
+}
+
+.table td, .table th {
+    border-top: 1px solid var(--upgrade-lines);
+}

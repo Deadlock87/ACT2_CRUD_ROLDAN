@@ -1,0 +1,61 @@
+@using _Cashiering_Roldan_IT13.Data
+@inject ProductService ProductService
+
+<MudDialog>
+    <TitleContent>
+        <MudText Typo="Typo.h6">@(_isEdit ? "Edit Product" : "Add Product")</MudText>
+    </TitleContent>
+    <DialogContent>
+        <MudForm @ref="_form" @bind-IsValid="_success">
+            <MudTextField @bind-Value="_product.Name" Label="Name" Required="true" />
+            <MudTextField @bind-Value="_product.Description" Label="Description" />
+            <MudNumericField @bind-Value="_product.Quantity" Label="Quantity" Required="true" />
+            <MudNumericField @bind-Value="_product.Price" Label="Price" Required="true" />
+        </MudForm>
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="Cancel">Cancel</MudButton>
+        <MudButton Color="Color.Primary" OnClick="Submit">@(_isEdit ? "Update" : "Save")</MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    [CascadingParameter] MudDialogInstance MudDialog { get; set; }
+    [Parameter] public Product Product { get; set; }
+
+    private MudForm _form;
+    private bool _success;
+    private Product _product = new Product();
+    private bool _isEdit = false;
+
+    protected override void OnInitialized()
+    {
+        if (Product != null)
+        {
+            _product = Product;
+            _isEdit = true;
+        }
+    }
+
+    private async Task Submit()
+    {
+        await _form.Validate();
+        if (_success)
+        {
+            if (_isEdit)
+            {
+                await ProductService.UpdateProductAsync(_product);
+            }
+            else
+            {
+                await ProductService.AddProductAsync(_product);
+            }
+            MudDialog.Close(DialogResult.Ok(true));
+        }
+    }
+
+    private void Cancel()
+    {
+        MudDialog.Cancel();
+    }
+}
